@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Helmet } from "react-helmet-async";
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaClock, FaPaperPlane, FaCheckCircle, FaUsers, FaAward, FaShieldAlt, FaSpinner } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
 
@@ -8,12 +9,27 @@ const ContactPage = () => {
     email: '',
     company: '',
     subject: '',
+    otherProjectType: '',
     message: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [emailEnabled, setEmailEnabled] = useState(true); // Toggle for EmailJS - re-enabled with correct credentials
+
+  // Initialize EmailJS
+  useEffect(() => {
+    try {
+      emailjs.init('IgUOLjSbNN0UUQ4de');
+      console.log('EmailJS initialized successfully with credentials:');
+      console.log('- Service ID: service_bf3vm0l');
+      console.log('- Template ID: template_jqhffe8');
+      console.log('- Public Key: IgUOLjSbNN0UUQ4de');
+    } catch (error) {
+      console.error('EmailJS initialization failed:', error);
+    }
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -63,6 +79,13 @@ const ContactPage = () => {
       newErrors.subject = 'Please select a project type';
     }
     
+    // Other project type validation (only if "other" is selected)
+    if (formData.subject === 'other' && !formData.otherProjectType.trim()) {
+      newErrors.otherProjectType = 'Please specify your project type';
+    } else if (formData.otherProjectType.trim() && formData.otherProjectType.trim().length > 100) {
+      newErrors.otherProjectType = 'Project type must be less than 100 characters';
+    }
+    
     // Message validation
     if (!formData.message.trim()) {
       newErrors.message = 'Message is required';
@@ -83,22 +106,61 @@ const ContactPage = () => {
     if (Object.keys(newErrors).length === 0) {
       setIsLoading(true);
       try {
-        // Send email using EmailJS
-        await emailjs.send(
-          'service_bf3vm0l',        // Service ID
-          'template_jqhffe8',      // Template ID
-          {
-            from_name: formData.name,
-            from_email: formData.email,
-            company: formData.company,
-            subject: formData.subject,
-            message: formData.message,
-            current_date: new Date().toLocaleString()
+        // Prepare data for both email and database
+        const messageData = {
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject === 'other' ? formData.otherProjectType : formData.subject,
+          message: formData.message
+        };
+
+        // Send to database first
+        const dbResponse = await fetch('http://localhost:8000/api/contact.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
           },
-          'IgUOLjSbNN0UUQ4de'      // Public Key
-        );
+          body: JSON.stringify(messageData)
+        });
+
+        const dbResult = await dbResponse.json();
+
+        if (!dbResult.success) {
+          throw new Error(dbResult.message || 'Database error');
+        }
+
+        // Then send email using EmailJS (if enabled)
+        if (emailEnabled) {
+          try {
+            if (typeof emailjs !== 'undefined' && emailjs.send) {
+              const emailResult = await emailjs.send(
+                'service_bf3vm0l',        // Service ID
+                'template_jqhffe8',      // Template ID
+                {
+                  from_name: formData.name,
+                  from_email: formData.email,
+                  company: formData.company,
+                  subject: formData.subject === 'other' ? formData.otherProjectType : formData.subject,
+                  message: formData.message,
+                  current_date: new Date().toLocaleString()
+                },
+                'IgUOLjSbNN0UUQ4de'      // Public Key
+              );
+              console.log('EmailJS success:', emailResult);
+            } else {
+              console.log('EmailJS not available, skipping email send');
+            }
+          } catch (emailError) {
+            console.error('EmailJS error:', emailError);
+            // Don't throw error, just log it - database save was successful
+            console.log('Email failed but message saved to database');
+          }
+        } else {
+          console.log('EmailJS disabled, message saved to database only');
+        }
         
         setIsSubmitted(true);
+        setSubmitError(''); // Clear any previous errors
         setErrors({});
         setTimeout(() => {
           setIsSubmitted(false);
@@ -107,21 +169,24 @@ const ContactPage = () => {
             email: '',
             company: '',
             subject: '',
+            otherProjectType: '',
             message: ''
           });
         }, 5000);
       } catch (error) {
-        console.error('Error sending email:', error);
+        console.error('Error sending message:', error);
         
         // Better error handling based on error type
-        if (error.code === 'NETWORK_ERROR') {
+        if (error.message.includes('Database error')) {
+          setSubmitError('Database error. Please try again or contact us directly.');
+        } else if (error.code === 'NETWORK_ERROR') {
           setSubmitError('Network error. Please check your internet connection and try again.');
         } else if (error.code === 'SERVICE_ERROR') {
           setSubmitError('Service temporarily unavailable. Please try again in a few minutes.');
         } else if (error.code === 'TEMPLATE_ERROR') {
           setSubmitError('There was an issue with the email template. Please contact us directly.');
         } else {
-          setSubmitError('Sorry, there was an error sending your message. Please try again or contact us directly at info@xtarzlab.com.');
+          setSubmitError('Sorry, there was an error sending your message. Please try again or contact us directly at shayanumarmuhammad@gmail.com.');
         }
       } finally {
         setIsLoading(false);
@@ -137,36 +202,52 @@ const ContactPage = () => {
       title: "Email Us",
       details: "shayanumarmuhammad@gmail.com",
       description: "We'll respond within 24 hours",
-      color: "from-blue-500 to-blue-600"
+      color: "bg-primary-600"
     },
     {
       icon: <FaPhone className="text-3xl" />,
       title: "Call Us",
       details: "03166072085",
       description: "Mon-Fri from 9am to 6pm PKT",
-      color: "from-green-500 to-green-600"
+      color: "bg-primary-700"
     },
     {
       icon: <FaMapMarkerAlt className="text-3xl" />,
       title: "Visit Us",
       details: "6th Road Rawalpindi, Islamabad, Pakistan",
       description: "Schedule a meeting at our office",
-      color: "from-purple-500 to-purple-600"
+      color: "bg-primary-500"
     },
     {
       icon: <FaClock className="text-3xl" />,
       title: "Business Hours",
       details: "9:00 AM - 6:00 PM",
       description: "Monday to Friday (PKT)",
-      color: "from-orange-500 to-orange-600"
+      color: "bg-primary-600"
     }
   ];
 
 
   return (
     <div className="pt-24 min-h-screen bg-white">
+      <Helmet>
+        <title>Contact XtarzLab - Get AI Software Development Quote</title>
+        <meta name="description" content="Contact XtarzLab for AI software development services. Get a free quote for web development, mobile apps, machine learning, and data analytics solutions. Call +92 316 6072085." />
+        <meta name="keywords" content="contact XtarzLab, AI software development quote, web development Pakistan, mobile app development, machine learning services, data analytics, business automation, get quote" />
+        <meta name="author" content="XtarzLab" />
+        <meta property="og:title" content="Contact XtarzLab - Get AI Software Development Quote" />
+        <meta property="og:description" content="Contact XtarzLab for AI software development services. Get a free quote for web development, mobile apps, machine learning, and data analytics solutions." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://xtarzlab.com/contact" />
+        <meta property="og:image" content="https://xtarzlab.com/logo.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Contact XtarzLab - Get AI Software Development Quote" />
+        <meta name="twitter:description" content="Contact XtarzLab for AI software development services. Get a free quote for web development, mobile apps, machine learning, and data analytics solutions." />
+        <meta name="twitter:image" content="https://xtarzlab.com/logo.png" />
+        <link rel="canonical" href="https://xtarzlab.com/contact" />
+      </Helmet>
       {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-br from-gray-900 via-gray-800 to-primary-900 text-white relative overflow-hidden">
+      <section className="py-24 bg-primary-900 text-white relative overflow-hidden">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
@@ -178,7 +259,7 @@ const ContactPage = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center relative z-10">
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight">
             Let's Build Something
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-200">
+            <span className="block text-white">
               Extraordinary
             </span>
           </h1>
@@ -209,7 +290,7 @@ const ContactPage = () => {
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary-600 mb-4">
               Multiple Ways to Reach Us
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -220,10 +301,10 @@ const ContactPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {contactInfo.map((info, index) => (
               <div key={index} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group text-center">
-                <div className={`inline-flex p-6 rounded-2xl bg-gradient-to-br ${info.color} text-white mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <div className="inline-flex p-6 rounded-2xl bg-primary-600 text-white mb-6 group-hover:scale-110 transition-transform duration-300">
                   {info.icon}
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{info.title}</h3>
+                <h3 className="text-xl font-bold text-primary-600 mb-3">{info.title}</h3>
                 <p className="text-lg text-gray-800 font-semibold mb-2 break-all">{info.details}</p>
                 <p className="text-gray-600">{info.description}</p>
               </div>
@@ -237,8 +318,8 @@ const ContactPage = () => {
         <div className="container mx-auto px-4 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-20">
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Start Your Project Today
+              <h2 className="text-4xl md:text-5xl font-bold text-primary-600 mb-6">
+                Send Project Inquiry
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                 Ready to transform your business? Fill out the form below and our team will get back to you within 24 hours with a detailed project proposal.
@@ -254,9 +335,9 @@ const ContactPage = () => {
                       <div className="inline-flex p-6 rounded-full bg-green-100 mb-6">
                         <FaCheckCircle className="text-6xl text-green-500" />
                       </div>
-                      <h3 className="text-3xl font-bold text-gray-900 mb-4">Message Sent Successfully!</h3>
+                      <h3 className="text-3xl font-bold text-primary-600 mb-4">Message Sent Successfully!</h3>
                       <p className="text-lg text-gray-600 mb-6">
-                        Thank you for reaching out. Our team will review your message and get back to you within 24 hours.
+                        Thank you for reaching out! Your message has been saved to our database and we've also sent you a confirmation email. Our team will review your message and get back to you within 24 hours.
                       </p>
                       <div className="bg-gray-50 rounded-2xl p-6">
                         <p className="text-sm text-gray-600">
@@ -272,7 +353,7 @@ const ContactPage = () => {
                     <form onSubmit={handleSubmit} className="space-y-8">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                          <label htmlFor="name" className="block text-sm font-bold text-gray-800 mb-3">
+                            <label htmlFor="name" className="block text-sm font-bold text-primary-600 mb-3">
                             Full Name *
                           </label>
                           <input
@@ -290,7 +371,7 @@ const ContactPage = () => {
                           {errors.name && <p className="text-red-500 text-sm mt-2">{errors.name}</p>}
                         </div>
                         <div>
-                          <label htmlFor="email" className="block text-sm font-bold text-gray-800 mb-3">
+                            <label htmlFor="email" className="block text-sm font-bold text-primary-600 mb-3">
                             Email Address *
                           </label>
                           <input
@@ -310,7 +391,7 @@ const ContactPage = () => {
                       </div>
 
                       <div>
-                        <label htmlFor="company" className="block text-sm font-bold text-gray-800 mb-3">
+                        <label htmlFor="company" className="block text-sm font-bold text-primary-600 mb-3">
                           Company Name
                         </label>
                         <input
@@ -325,7 +406,7 @@ const ContactPage = () => {
                       </div>
 
                       <div>
-                        <label htmlFor="subject" className="block text-sm font-bold text-gray-800 mb-3">
+                        <label htmlFor="subject" className="block text-sm font-bold text-primary-600 mb-3">
                           Project Type *
                         </label>
                         <select
@@ -350,8 +431,30 @@ const ContactPage = () => {
                         {errors.subject && <p className="text-red-500 text-sm mt-2">{errors.subject}</p>}
                       </div>
 
+                      {/* Conditional input for "Other" project type */}
+                      {formData.subject === 'other' && (
+                        <div>
+                          <label htmlFor="otherProjectType" className="block text-sm font-bold text-primary-600 mb-3">
+                            Specify Project Type *
+                          </label>
+                          <input
+                            type="text"
+                            id="otherProjectType"
+                            name="otherProjectType"
+                            value={formData.otherProjectType}
+                            onChange={handleChange}
+                            required
+                            className={`w-full px-6 py-4 border-2 rounded-xl focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-200 text-lg min-h-[48px] ${
+                              errors.otherProjectType ? 'border-red-500' : 'border-gray-200'
+                            }`}
+                            placeholder="Please describe your project type (e.g., Custom Software, IoT Solution, etc.)"
+                          />
+                          {errors.otherProjectType && <p className="text-red-500 text-sm mt-2">{errors.otherProjectType}</p>}
+                        </div>
+                      )}
+
                       <div>
-                        <label htmlFor="message" className="block text-sm font-bold text-gray-800 mb-3">
+                        <label htmlFor="message" className="block text-sm font-bold text-primary-600 mb-3">
                           Project Details *
                         </label>
                         <textarea
@@ -372,21 +475,21 @@ const ContactPage = () => {
                       <button
                         type="submit"
                         disabled={isLoading}
-                        className={`w-full px-8 py-5 rounded-xl font-bold text-lg transition-all duration-300 flex items-center justify-center space-x-3 min-h-[56px] ${
+                        className={`w-full px-8 py-5 rounded-xl font-bold text-lg transition-all duration-300 flex items-center justify-center space-x-3 min-h-[56px] text-white ${
                           isLoading 
                             ? 'bg-gray-400 cursor-not-allowed' 
-                            : 'bg-gradient-to-r from-primary-600 to-primary-400 hover:shadow-2xl hover:scale-105'
+                            : 'bg-blue-800 hover:bg-blue-900 hover:shadow-2xl hover:scale-105'
                         }`}
                       >
                         {isLoading ? (
                           <>
                             <FaSpinner className="text-xl animate-spin" />
-                            <span>Sending...</span>
+                            <span>Sending Message...</span>
                           </>
                         ) : (
                           <>
                             <FaPaperPlane className="text-xl" />
-                            <span>Send Project Inquiry</span>
+                            <span className="font-bold">Send Project Inquiry</span>
                           </>
                         )}
                       </button>
@@ -405,7 +508,7 @@ const ContactPage = () => {
               {/* Sidebar */}
               <div className="space-y-8">
                 {/* Why Choose Us */}
-                <div className="bg-gradient-to-br from-primary-600 to-primary-400 rounded-3xl p-8 text-white">
+                <div className="bg-blue-800 rounded-3xl p-8 text-white">
                   <h3 className="text-2xl font-bold mb-6">Why Choose XtarzLab?</h3>
                   <ul className="space-y-4">
                     <li className="flex items-start space-x-3">
@@ -433,7 +536,7 @@ const ContactPage = () => {
 
                 {/* Response Time */}
                 <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Quick Response</h3>
+                  <h3 className="text-2xl font-bold text-primary-600 mb-4">Quick Response</h3>
                   <p className="text-gray-600 mb-6">
                     We typically respond to all inquiries within 24 hours. For urgent matters, please call us directly.
                   </p>
@@ -441,15 +544,15 @@ const ContactPage = () => {
                     <div className="space-y-3 text-sm">
                       <div className="flex justify-between">
                         <span className="text-gray-600">Response Time:</span>
-                        <span className="font-semibold text-gray-900">Within 24 hours</span>
+                        <span className="font-semibold text-primary-600">Within 24 hours</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Business Hours:</span>
-                        <span className="font-semibold text-gray-900">Mon-Fri, 9AM-6PM</span>
+                        <span className="font-semibold text-primary-600">Mon-Fri, 9AM-6PM</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Emergency:</span>
-                        <span className="font-semibold text-primary-600">03166072085</span>
+                        <span className="font-semibold text-slate-600">03166072085</span>
                       </div>
                     </div>
                   </div>

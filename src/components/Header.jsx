@@ -24,11 +24,15 @@ const Header = () => {
   const menuItems = [
     { name: "Home", to: "/" },
     { name: "Services", to: "/services" },
-    { name: "Our Work", to: "/our-work" },
+    { name: "Portfolio", to: "/portfolio" },
     { name: "Products", to: "/products" },
     { name: "About Us", to: "/about" },
     { name: "Blogs", to: "/blogs" },
     { name: "Contact", to: "/contact" },
+  ];
+
+  const adminItems = [
+    { name: "Admin", to: "/admin/login" },
   ];
 
   const isActive = (path) => location.pathname === path;
@@ -45,16 +49,18 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="cursor-pointer flex items-center gap-3 group">
-            <img
-              src="/logo.png"
-              alt="XtarzLab"
-              className="h-10 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
-            />
-            <div className="flex flex-col">
-              <h1 className="text-xl md:text-2xl font-bold text-gradient leading-tight">
+        <div className="bg-white rounded-lg p-2 shadow-sm">
+          <img
+            src="/xtarzlab-logo.png"
+            alt="XtarzLab"
+            className="h-10 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
+          />
+        </div>
+            <div>
+              <span className="text-2xl md:text-3xl font-bold text-primary-600 block">
                 XtarzLab
-              </h1>
-              <span className="text-xs text-gray-500 font-medium">
+              </span>
+              <span className="text-xs text-gray-600 hidden md:block">
                 Where code meets intelligence
               </span>
             </div>
@@ -66,13 +72,17 @@ const Header = () => {
               <li key={item.name}>
                 <Link
                   to={item.to}
-                  className={`font-medium cursor-pointer transition-colors duration-200 ${
+                  className={`font-medium cursor-pointer transition-all duration-300 relative group ${
                     isActive(item.to)
                       ? "text-primary-600"
-                      : "text-gray-700 hover:text-primary-600"
+                      : "text-gray-600 hover:text-primary-600"
                   }`}
                 >
                   {item.name}
+                  {/* Hover underline effect */}
+                  <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-600 transition-all duration-300 group-hover:w-full ${
+                    isActive(item.to) ? "w-full" : ""
+                  }`}></span>
                 </Link>
               </li>
             ))}
@@ -82,7 +92,7 @@ const Header = () => {
           <div className="hidden lg:flex items-center space-x-4">
             <Link
               to="/contact"
-              className="bg-gradient-primary text-white px-6 py-3 rounded-lg font-semibold hover:shadow-glow transition-all duration-300"
+              className="bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-700 transition-all duration-300"
             >
               Contact Us
             </Link>
@@ -114,10 +124,10 @@ const Header = () => {
                   <Link
                     to={item.to}
                     onClick={toggleMenu}
-                    className={`font-medium transition-colors py-3 px-4 min-h-[44px] flex items-center ${
+                    className={`font-medium transition-all duration-300 py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-primary-50 ${
                       isActive(item.to)
-                        ? "text-primary-600"
-                        : "text-gray-700 hover:text-primary-600"
+                        ? "text-primary-600 bg-primary-50"
+                        : "text-gray-600 hover:text-primary-600"
                     }`}
                   >
                     {item.name}
@@ -126,9 +136,18 @@ const Header = () => {
               ))}
               <li>
                 <Link
+                  to="/admin/login"
+                  onClick={toggleMenu}
+                  className="font-medium transition-all duration-300 py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-primary-50 text-primary-600 hover:text-primary-700"
+                >
+                  Admin Panel
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/contact"
                   onClick={toggleMenu}
-                  className="bg-gradient-primary text-white px-6 py-4 rounded-lg font-semibold text-center min-h-[44px] flex items-center justify-center"
+                  className="bg-primary-600 text-white px-6 py-4 rounded-lg font-semibold text-center min-h-[44px] flex items-center justify-center hover:bg-primary-700"
                 >
                   Contact Us
                 </Link>

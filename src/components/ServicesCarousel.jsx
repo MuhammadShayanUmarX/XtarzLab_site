@@ -8,6 +8,7 @@ import {
   FaCog, 
   FaRobot,
   FaFlask,
+  FaBullhorn,
   FaChevronLeft,
   FaChevronRight
 } from 'react-icons/fa'
@@ -52,49 +53,55 @@ const ServicesCarousel = () => {
       icon: <FaCode className="text-5xl" />,
       title: "Web Development",
       description: "Create responsive, high-performance websites and full-stack solutions that engage your audience and boost conversions.",
-      color: "from-blue-500 to-blue-600"
+      color: "bg-blue-800"
     },
     {
       icon: <FaWordpress className="text-5xl" />,
       title: "WordPress Development",
       description: "Custom WordPress themes, plugins, and optimized sites tailored to your brand and business requirements.",
-      color: "from-indigo-500 to-indigo-600"
+      color: "bg-slate-800"
     },
     {
       icon: <FaMobileAlt className="text-5xl" />,
       title: "Mobile App Development",
       description: "Deliver seamless mobile experiences on Android, iOS, and cross-platform that increase customer engagement and brand loyalty.",
-      color: "from-purple-500 to-purple-600"
+      color: "bg-slate-700"
     },
     {
       icon: <FaBrain className="text-5xl" />,
       title: "AI / Machine Learning",
       description: "Automate workflows, uncover actionable insights, and accelerate innovation with custom AI models and intelligent applications.",
-      color: "from-pink-500 to-pink-600"
+      color: "bg-slate-800"
     },
     {
       icon: <FaChartLine className="text-5xl" />,
       title: "Data Analytics & BI",
       description: "Gain valuable insights and optimize decisions through advanced analytics, data visualization, and real-time dashboards.",
-      color: "from-red-500 to-red-600"
+      color: "bg-blue-800"
     },
     {
       icon: <FaCog className="text-5xl" />,
       title: "Business Automation",
       description: "Streamline operations with workflow automation and AI-driven process optimization for maximum efficiency.",
-      color: "from-orange-500 to-orange-600"
+      color: "bg-slate-800"
     },
     {
       icon: <FaRobot className="text-5xl" />,
       title: "AI Agents & Chatbots",
       description: "Custom GPT-based assistants, intelligent chatbots, and automation bots that enhance customer experience.",
-      color: "from-teal-500 to-teal-600"
+      color: "bg-slate-700"
     },
     {
       icon: <FaFlask className="text-5xl" />,
       title: "Research & Development",
       description: "Innovative AI projects and cutting-edge research solutions that push the boundaries of technology.",
-      color: "from-green-500 to-green-600"
+      color: "bg-blue-800"
+    },
+    {
+      icon: <FaBullhorn className="text-5xl" />,
+      title: "Digital Marketing",
+      description: "Comprehensive digital marketing strategies including SEO, social media, content marketing, and PPC campaigns to boost your online presence.",
+      color: "bg-slate-700"
     }
   ]
 
@@ -126,7 +133,7 @@ const ServicesCarousel = () => {
                         key={index}
                         className="bg-white rounded-xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group"
                       >
-                        <div className={`inline-flex p-4 rounded-lg bg-gradient-to-br ${service.color} text-white mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                        <div className={`inline-flex p-4 rounded-lg ${service.color} text-white mb-6 group-hover:scale-110 transition-transform duration-300`}>
                           {service.icon}
                         </div>
                         <h3 className="text-xl font-bold text-gray-900 mb-4">
@@ -168,7 +175,7 @@ const ServicesCarousel = () => {
                 onClick={() => setCurrentSlide(index)}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
                   currentSlide === index 
-                    ? 'bg-primary-600 scale-125' 
+                    ? 'bg-slate-600 scale-125' 
                     : 'bg-gray-300 hover:bg-gray-400'
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
@@ -179,7 +186,7 @@ const ServicesCarousel = () => {
 
         {/* CTA Section */}
         <div className="text-center mt-16">
-          <div className="bg-gradient-to-r from-primary-600 to-primary-400 rounded-2xl p-12 text-white">
+          <div className="bg-blue-800 rounded-2xl p-12 text-white">
             <h3 className="text-3xl font-bold mb-4">
               Leading AI-Powered Software Development Company
             </h3>

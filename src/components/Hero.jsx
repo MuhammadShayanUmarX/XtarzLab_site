@@ -12,6 +12,8 @@ const Hero = () => {
         "Transform your vision into reality with cutting-edge technology solutions",
       cta: "Explore Services",
       ctaLink: "/services",
+      stats: "70+ Projects Delivered",
+      rating: "5.0"
     },
     {
       title: "Unlock the Power of AI with Us",
@@ -19,6 +21,8 @@ const Hero = () => {
         "Intelligent solutions that drive innovation and business growth",
       cta: "Learn More",
       ctaLink: "/about",
+      stats: "50+ Happy Clients",
+      rating: "5.0"
     },
     {
       title: "Empowering Businesses Through Innovation",
@@ -26,6 +30,8 @@ const Hero = () => {
         "Data-driven, automated solutions that shape the future of technology",
       cta: "Discover More",
       ctaLink: "/blogs",
+      stats: "5+ Years Experience",
+      rating: "5.0"
     },
   ];
 
@@ -47,81 +53,63 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center bg-gradient-to-br from-dark-900 via-dark-800 to-primary-900 text-white pt-24"
+        className="relative min-h-screen flex items-center bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 text-white pt-24 overflow-hidden"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 2px 2px, white 1px, transparent 0)",
-            backgroundSize: "40px 40px",
-          }}
-        ></div>
+      {/* Hero Background Video */}
+      <div className="absolute inset-0">
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          quality="high"
+        >
+          <source src="/hero_section_video.mp4" type="video/mp4" />
+        </video>
+        
+        {/* Overlay Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-900/50 via-primary-800/40 to-primary-900/50"></div>
+        
+        {/* Subtle Grid Pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{
+            backgroundImage: "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
+            backgroundSize: "50px 50px"
+          }}></div>
+        </div>
       </div>
 
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Animated Slide Content */}
-          <div className="animate-fade-in" key={currentSlide}>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+          <div className="space-y-8">
+
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-white">
               {slides[currentSlide].title}
             </h1>
-            <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            
+            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed font-light">
               {slides[currentSlide].subtitle}
             </p>
-            <Link
-              to={slides[currentSlide].ctaLink}
-              className="inline-flex items-center space-x-2 bg-white text-primary-700 px-8 py-4 rounded-lg font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300"
-            >
-              <span>{slides[currentSlide].cta}</span>
-              <FaArrowRight />
-            </Link>
-          </div>
-
-          {/* Slide Navigation */}
-          <div className="flex items-center justify-center space-x-4 mt-12">
-            <button
-              onClick={prevSlide}
-              className="p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all"
-              aria-label="Previous slide"
-            >
-              <FaChevronLeft />
-            </button>
-
-            <div className="flex space-x-2">
-              {slides.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentSlide(index)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    currentSlide === index ? "w-8 bg-white" : "w-2 bg-white/40"
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
+            
+            
+            {/* CTA Button */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                to={slides[currentSlide].ctaLink}
+                className="group inline-flex items-center space-x-3 bg-primary-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-primary-700 transition-all duration-300 shadow-lg"
+              >
+                <span>{slides[currentSlide].cta}</span>
+                <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
-
-            <button
-              onClick={nextSlide}
-              className="p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all"
-              aria-label="Next slide"
-            >
-              <FaChevronRight />
-            </button>
           </div>
+
         </div>
+
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-        <div className="animate-bounce">
-          <div className="w-6 h-10 rounded-full border-2 border-white/40 flex items-start justify-center p-2">
-            <div className="w-1 h-2 bg-white rounded-full"></div>
-          </div>
-        </div>
-      </div>
     </section>
   );
 };

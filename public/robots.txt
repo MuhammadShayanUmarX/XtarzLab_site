@@ -2,5 +2,5 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://xtarzlab.com/sitemap.xml
+Sitemap: https://xtarzlab.site/sitemap.xml
 

@@ -1,12 +1,11 @@
 import React from "react";
 import {
   FaLinkedin,
-  FaTwitter,
-  FaGithub,
   FaFacebook,
   FaInstagram,
   FaArrowUp,
 } from "react-icons/fa";
+import { FaMedium } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -15,7 +14,7 @@ const Footer = () => {
   const quickLinks = [
     { name: "Home", to: "/" },
     { name: "Services", to: "/services" },
-    { name: "Our Work", to: "/our-work" },
+    { name: "Portfolio", to: "/portfolio" },
     { name: "About Us", to: "/about" },
     { name: "Blogs", to: "/blogs" },
     { name: "Contact", to: "/contact" },
@@ -30,6 +29,8 @@ const Footer = () => {
     "Business Automation",
     "AI Agents & Chatbots",
     "Research & Development",
+    "SaaS Product Development",
+    "Digital Marketing",
   ];
 
   const scrollToTop = () => {
@@ -37,14 +38,16 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-dark-900 text-gray-300">
+    <footer className="bg-primary-900 text-gray-300">
       {/* Main Footer */}
       <div className="container mx-auto px-4 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Company Info */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src="/logo.png" alt="XtarzLab" className="h-12 w-auto" />
+        <div className="bg-white rounded-lg p-2 shadow-sm">
+          <img src="/xtarzlab-logo.png" alt="XtarzLab" className="h-10 w-auto object-contain" />
+        </div>
               <div>
                 <h3 className="text-xl font-bold text-white">XtarzLab</h3>
                 <span className="text-xs text-gray-400">
@@ -58,36 +61,37 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <a
-                href="#"
-                className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300"
+                href="https://linkedin.com/company/xtarzlab"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300"
                 aria-label="LinkedIn"
               >
                 <FaLinkedin />
               </a>
               <a
-                href="#"
-                className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300"
-                aria-label="Twitter"
+                href="https://medium.com/@shayanumarmuhammad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300"
+                aria-label="Medium"
               >
-                <FaTwitter />
+                <FaMedium />
               </a>
               <a
-                href="#"
-                className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300"
-                aria-label="GitHub"
-              >
-                <FaGithub />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300"
+                href="https://www.facebook.com/profile.php?id=61580509017599"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300"
                 aria-label="Facebook"
               >
                 <FaFacebook />
               </a>
               <a
-                href="#"
-                className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300"
+                href="https://instagram.com/xtarzlab"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all duration-300"
                 aria-label="Instagram"
               >
                 <FaInstagram />
@@ -103,7 +107,7 @@ const Footer = () => {
                 <li key={link.name}>
                   <Link
                     to={link.to}
-                    className="hover:text-primary-400 transition-colors"
+                    className="hover:text-white transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -120,7 +124,7 @@ const Footer = () => {
                 <li key={service}>
                   <Link
                     to="/services"
-                    className="hover:text-primary-400 transition-colors"
+                    className="hover:text-white transition-colors"
                   >
                     {service}
                   </Link>
@@ -137,7 +141,7 @@ const Footer = () => {
                 <p className="font-semibold text-white mb-1">Email</p>
                 <a
                   href="mailto:shayanumarmuhammad@gmail.com"
-                  className="hover:text-primary-400 transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   shayanumarmuhammad@gmail.com
                 </a>
@@ -145,10 +149,10 @@ const Footer = () => {
               <div>
                 <p className="font-semibold text-white mb-1">Phone</p>
                 <a
-                  href="tel:03166072085"
-                  className="hover:text-primary-400 transition-colors"
+                  href="tel:+923166072085"
+                  className="hover:text-white transition-colors"
                 >
-                  03166072085
+                  +92 3166072085
                 </a>
               </div>
               <div>
@@ -179,7 +183,7 @@ const Footer = () => {
               />
               <button
                 type="submit"
-                className="px-8 py-3 bg-gradient-primary text-white rounded-lg font-semibold hover:shadow-glow transition-all duration-300"
+                className="px-8 py-3 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-all duration-300"
               >
                 Subscribe
               </button>
@@ -196,13 +200,13 @@ const Footer = () => {
               © {currentYear} XtarzLab. All Rights Reserved.
             </div>
             <div className="flex space-x-6 text-sm">
-              <a href="#" className="hover:text-primary-400 transition-colors">
+              <a href="#" className="hover:text-white transition-colors">
                 Privacy Policy
               </a>
-              <a href="#" className="hover:text-primary-400 transition-colors">
+              <a href="#" className="hover:text-white transition-colors">
                 Terms of Use
               </a>
-              <a href="#" className="hover:text-primary-400 transition-colors">
+              <a href="#" className="hover:text-white transition-colors">
                 Cookie Policy
               </a>
             </div>
@@ -213,7 +217,7 @@ const Footer = () => {
       {/* Scroll to Top Button */}
       <button
         onClick={scrollToTop}
-        className="fixed bottom-8 right-8 w-12 h-12 bg-gradient-primary text-white rounded-full shadow-lg hover:shadow-glow transition-all duration-300 hover:scale-110 z-40 flex items-center justify-center"
+        className="fixed bottom-8 right-8 w-12 h-12 bg-primary-600 text-white rounded-full shadow-lg hover:bg-primary-700 transition-all duration-300 hover:scale-110 z-40 flex items-center justify-center"
         aria-label="Scroll to top"
       >
         <FaArrowUp />

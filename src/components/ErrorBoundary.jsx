@@ -56,7 +56,7 @@ class ErrorBoundary extends React.Component {
             <div className="space-y-4">
               <button
                 onClick={this.handleRetry}
-                className="w-full bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors duration-300 flex items-center justify-center space-x-2"
+                className="w-full bg-slate-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-slate-800 transition-colors duration-300 flex items-center justify-center space-x-2"
               >
                 <FaRedo />
                 <span>Try Again</span>
@@ -91,3 +91,4 @@ class ErrorBoundary extends React.Component {
 }
 
 export default ErrorBoundary;
+

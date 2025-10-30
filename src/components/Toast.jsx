@@ -33,10 +33,10 @@ const Toast = ({
       textColor: 'text-red-800'
     },
     info: {
-      icon: <FaInfoCircle className="text-blue-500" />,
-      bgColor: 'bg-blue-50',
-      borderColor: 'border-blue-200',
-      textColor: 'text-blue-800'
+      icon: <FaInfoCircle className="text-slate-500" />,
+      bgColor: 'bg-gray-50',
+      borderColor: 'border-gray-200',
+      textColor: 'text-slate-800'
     }
   };
 
