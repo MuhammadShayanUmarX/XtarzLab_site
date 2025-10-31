@@ -244,6 +244,51 @@ export const DataProvider = ({ children }) => {
           features: ["Data Visualization", "Business Intelligence", "Statistical Analysis", "Custom Dashboards"],
           price: "Starting from $400",
           featured: true
+    },
+    {
+      id: 6,
+          title: "Business Automation",
+          description: "Streamline operations with workflow automation and AI-driven process optimization for maximum efficiency.",
+      icon: "FaCog",
+          features: ["Workflow Automation", "Process Optimization", "Integration Solutions", "Custom Scripts"],
+          price: "Starting from $350",
+          featured: false
+    },
+    {
+      id: 7,
+          title: "AI Agents & Chatbots",
+          description: "Custom GPT-based assistants, intelligent chatbots, and automation bots that enhance customer experience.",
+      icon: "FaRobot",
+          features: ["GPT Integration", "Custom Chatbots", "Voice Assistants", "Automation Bots"],
+          price: "Starting from $450",
+          featured: false
+    },
+    {
+      id: 8,
+          title: "Research & Development",
+          description: "Innovative AI projects and cutting-edge research solutions that push the boundaries of technology.",
+      icon: "FaFlask",
+          features: ["AI Research", "Prototype Development", "Proof of Concepts", "Technical Innovation"],
+          price: "Starting from $600",
+          featured: false
+    },
+    {
+      id: 9,
+          title: "SaaS Product Development",
+          description: "Build scalable, cloud-based software solutions with subscription models, user management, and automated billing systems.",
+      icon: "FaCloud",
+          features: ["SaaS Architecture", "User Management", "Subscription Billing", "Cloud Deployment"],
+          price: "Starting from $1000",
+          featured: false
+    },
+    {
+      id: 10,
+          title: "Digital Marketing",
+          description: "Comprehensive digital marketing strategies including SEO, social media, content marketing, and PPC campaigns to boost your online presence.",
+      icon: "FaBullhorn",
+          features: ["SEO Optimization", "Social Media Marketing", "Content Strategy", "PPC Campaigns"],
+          price: "Starting from $200",
+          featured: false
         }
       ]);
     }
@@ -298,7 +343,7 @@ export const DataProvider = ({ children }) => {
           image: "/founder.png",
           bio: "A visionary leader with 5+ years of experience in AI and software development. Passionate about creating innovative solutions that transform businesses and drive growth.",
           social_links: {
-            linkedin: "https://linkedin.com/in/shayan-umar",
+            linkedin: "https://www.linkedin.com/in/muhammad-shayan-umar/",
             twitter: "https://twitter.com/muhammad_shayan"
           },
           featured: true

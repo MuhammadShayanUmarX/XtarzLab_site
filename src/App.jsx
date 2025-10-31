@@ -14,6 +14,9 @@ import ProductsPage from "./pages/ProductsPage";
 import AboutPage from "./pages/AboutPage";
 import BlogsPage from "./pages/BlogsPage";
 import ContactPage from "./pages/ContactPage";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfUse from "./pages/TermsOfUse";
+import CookiesPolicy from "./pages/CookiesPolicy";
 import Portfolio from "./components/Portfolio";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -37,6 +40,9 @@ function App() {
                           <Route path="/about" element={<AboutPage />} />
                           <Route path="/blogs" element={<BlogsPage />} />
                           <Route path="/contact" element={<ContactPage />} />
+                          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                          <Route path="/terms-of-use" element={<TermsOfUse />} />
+                          <Route path="/cookies-policy" element={<CookiesPolicy />} />
                           
                           {/* Admin Routes */}
                           <Route path="/admin/login" element={<AdminLogin />} />

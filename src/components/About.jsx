@@ -88,7 +88,7 @@ const About = () => {
                 </p>
                 <div className="flex items-center space-x-4">
                   <a
-                    href="https://linkedin.com/in/shayan-umar"
+                    href="https://www.linkedin.com/in/muhammad-shayan-umar/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center space-x-2 bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-700 transition-all duration-300 shadow-lg"

@@ -136,15 +136,6 @@ const Header = () => {
               ))}
               <li>
                 <Link
-                  to="/admin/login"
-                  onClick={toggleMenu}
-                  className="font-medium transition-all duration-300 py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-primary-50 text-primary-600 hover:text-primary-700"
-                >
-                  Admin Panel
-                </Link>
-              </li>
-              <li>
-                <Link
                   to="/contact"
                   onClick={toggleMenu}
                   className="bg-primary-600 text-white px-6 py-4 rounded-lg font-semibold text-center min-h-[44px] flex items-center justify-center hover:bg-primary-700"

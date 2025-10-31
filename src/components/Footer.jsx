@@ -200,15 +200,15 @@ const Footer = () => {
               © {currentYear} XtarzLab. All Rights Reserved.
             </div>
             <div className="flex space-x-6 text-sm">
-              <a href="#" className="hover:text-white transition-colors">
+              <Link to="/privacy-policy" className="hover:text-white transition-colors">
                 Privacy Policy
-              </a>
-              <a href="#" className="hover:text-white transition-colors">
+              </Link>
+              <Link to="/terms-of-use" className="hover:text-white transition-colors">
                 Terms of Use
-              </a>
-              <a href="#" className="hover:text-white transition-colors">
+              </Link>
+              <Link to="/cookies-policy" className="hover:text-white transition-colors">
                 Cookie Policy
-              </a>
+              </Link>
             </div>
           </div>
         </div>
