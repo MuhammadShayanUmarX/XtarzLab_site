@@ -50,7 +50,7 @@ const TeamForm = ({ member, onSave, onCancel, isEditing = false }) => {
       <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-blue-800">
+            <h2 className="text-2xl font-bold text-primary-700">
               {isEditing ? 'Edit Team Member' : 'Add New Team Member'}
             </h2>
             <button
@@ -162,13 +162,13 @@ const TeamForm = ({ member, onSave, onCancel, isEditing = false }) => {
               <button
                 type="button"
                 onClick={onCancel}
-                className="px-6 py-3 text-gray-600 hover:text-blue-800 font-medium"
+                className="px-6 py-3 text-gray-600 hover:text-primary-700 font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+                className="flex items-center space-x-2 px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
               >
                 <FaSave className="h-4 w-4" />
                 <span>{isEditing ? 'Update Member' : 'Add Member'}</span>

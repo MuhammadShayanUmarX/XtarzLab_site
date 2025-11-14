@@ -6,7 +6,7 @@ const ServiceForm = ({ service, onSave, onCancel, isEditing = false }) => {
     name: service?.name || '',
     description: service?.description || '',
     icon: service?.icon || 'FaCode',
-    color: service?.color || 'bg-blue-800'
+    color: service?.color || 'bg-primary-800'
   });
 
   const [errors, setErrors] = useState({});
@@ -49,10 +49,10 @@ const ServiceForm = ({ service, onSave, onCancel, isEditing = false }) => {
   ];
 
   const colorOptions = [
-    { value: 'bg-blue-800', label: 'Blue Primary' },
-    { value: 'bg-blue-900', label: 'Blue Dark' },
+    { value: 'bg-primary-800', label: 'Primary Dark' },
+    { value: 'bg-primary-900', label: 'Primary Darker' },
     { value: 'bg-slate-700', label: 'Light Slate' },
-    { value: 'bg-blue-600', label: 'Blue' },
+    { value: 'bg-primary-600', label: 'Primary' },
     { value: 'bg-green-600', label: 'Green' },
     { value: 'bg-purple-600', label: 'Purple' },
     { value: 'bg-red-600', label: 'Red' },
@@ -64,7 +64,7 @@ const ServiceForm = ({ service, onSave, onCancel, isEditing = false }) => {
       <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-blue-800">
+            <h2 className="text-2xl font-bold text-primary-700">
               {isEditing ? 'Edit Service' : 'Add New Service'}
             </h2>
             <button
@@ -141,7 +141,7 @@ const ServiceForm = ({ service, onSave, onCancel, isEditing = false }) => {
                     type="button"
                     onClick={() => setFormData(prev => ({ ...prev, color: color.value }))}
                     className={`p-3 rounded-lg border-2 ${
-                      formData.color === color.value ? 'border-blue-500' : 'border-gray-300'
+                      formData.color === color.value ? 'border-primary-500' : 'border-gray-300'
                     } ${color.value} text-white text-xs font-medium`}
                   >
                     {color.label}
@@ -169,13 +169,13 @@ const ServiceForm = ({ service, onSave, onCancel, isEditing = false }) => {
               <button
                 type="button"
                 onClick={onCancel}
-                className="px-6 py-3 text-gray-600 hover:text-blue-800 font-medium"
+                className="px-6 py-3 text-gray-600 hover:text-primary-700 font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+                className="flex items-center space-x-2 px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
               >
                 <FaSave className="h-4 w-4" />
                 <span>{isEditing ? 'Update Service' : 'Add Service'}</span>

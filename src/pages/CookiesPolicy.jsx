@@ -10,7 +10,7 @@ const CookiesPolicy = () => {
       <Helmet>
         <title>Cookie Policy - XtarzLab</title>
         <meta name="description" content="XtarzLab Cookie Policy. Learn about how we use cookies and similar tracking technologies on our website." />
-        <link rel="canonical" href="https://xtarzlab.com/cookies-policy" />
+        <link rel="canonical" href="https://xtarzlab.site/cookies-policy" />
       </Helmet>
 
       {/* Hero Section */}

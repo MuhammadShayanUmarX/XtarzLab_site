@@ -46,7 +46,7 @@ const Footer = () => {
           <div>
             <div className="flex items-center gap-3 mb-4">
         <div className="bg-white rounded-lg p-2 shadow-sm">
-          <img src="/xtarzlab-logo.png" alt="XtarzLab" className="h-10 w-auto object-contain" />
+          <img src="/logo.png" alt="XtarzLab" className="h-10 w-auto object-contain" />
         </div>
               <div>
                 <h3 className="text-xl font-bold text-white">XtarzLab</h3>

@@ -1,6 +1,12 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
+Disallow: /api/
 
+# Sitemap
 Sitemap: https://xtarzlab.site/sitemap.xml
+
+# Crawl-delay (optional, adjust as needed)
+Crawl-delay: 1
 

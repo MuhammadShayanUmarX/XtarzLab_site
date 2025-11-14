@@ -31,20 +31,20 @@ const Portfolio = () => {
   return (
     <section id="portfolio" className="pt-32 pb-24 bg-white text-gray-900 relative overflow-hidden">
       <Helmet>
-        <title>Portfolio - AI Software Development Projects | XtarzLab</title>
-        <meta name="description" content="Explore XtarzLab's portfolio of successful AI software development projects including web applications, mobile apps, machine learning solutions, and data analytics platforms." />
-        <meta name="keywords" content="portfolio, AI projects, software development portfolio, web development projects, mobile app projects, machine learning projects, data analytics projects, XtarzLab work" />
-        <meta name="author" content="XtarzLab" />
+        <title>Portfolio - AI Software Development Projects | XtarzLab | Muhammad Shayan Umar</title>
+        <meta name="description" content="Explore XtarzLab's portfolio of successful AI software development projects by Muhammad Shayan Umar including web applications, mobile apps, machine learning solutions, and data analytics platforms. Serving clients worldwide." />
+        <meta name="keywords" content="Muhammad Shayan Umar, portfolio, AI projects, software development portfolio, web development projects, mobile app projects, machine learning projects, data analytics projects, XtarzLab work, worldwide IT projects, global software portfolio" />
+        <meta name="author" content="Muhammad Shayan Umar, XtarzLab" />
         <meta property="og:title" content="Portfolio - AI Software Development Projects | XtarzLab" />
         <meta property="og:description" content="Explore XtarzLab's portfolio of successful AI software development projects including web applications, mobile apps, machine learning solutions, and data analytics platforms." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://xtarzlab.com/portfolio" />
-        <meta property="og:image" content="https://xtarzlab.com/logo.png" />
+        <meta property="og:url" content="https://xtarzlab.site/portfolio" />
+        <meta property="og:image" content="https://xtarzlab.site/logo.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Portfolio - AI Software Development Projects | XtarzLab" />
         <meta name="twitter:description" content="Explore XtarzLab's portfolio of successful AI software development projects including web applications, mobile apps, machine learning solutions, and data analytics platforms." />
-        <meta name="twitter:image" content="https://xtarzlab.com/logo.png" />
-        <link rel="canonical" href="https://xtarzlab.com/portfolio" />
+        <meta name="twitter:image" content="https://xtarzlab.site/logo.png" />
+        <link rel="canonical" href="https://xtarzlab.site/portfolio" />
       </Helmet>
         {/* Subtle Background Pattern */}
         <div className="absolute inset-0 opacity-5">
@@ -120,7 +120,7 @@ const Portfolio = () => {
                     </span>
                   ))}
                   {project.technologies.length > 3 && (
-                    <span className="px-2 py-1 bg-blue-800/10 backdrop-blur-sm rounded text-xs text-gray-700">
+                    <span className="px-2 py-1 bg-primary-800/10 backdrop-blur-sm rounded text-xs text-gray-700">
                       +{project.technologies.length - 3}
                     </span>
                   )}

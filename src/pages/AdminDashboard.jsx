@@ -230,7 +230,7 @@ const AdminDashboard = () => {
 
   const renderOverview = () => (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-blue-800 mb-6">Dashboard Overview</h2>
+      <h2 className="text-2xl font-bold text-primary-700 mb-6">Dashboard Overview</h2>
       
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -238,10 +238,10 @@ const AdminDashboard = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-gray-600">Total Projects</p>
-              <p className="text-3xl font-bold text-blue-800">{projects.length}</p>
+              <p className="text-3xl font-bold text-primary-700">{projects.length}</p>
             </div>
-            <div className="p-3 bg-blue-100 rounded-full">
-              <FaProjectDiagram className="h-6 w-6 text-blue-600" />
+            <div className="p-3 bg-primary-100 rounded-full">
+              <FaProjectDiagram className="h-6 w-6 text-primary-600" />
             </div>
           </div>
         </div>
@@ -250,7 +250,7 @@ const AdminDashboard = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-gray-600">Team Members</p>
-              <p className="text-3xl font-bold text-blue-800">{teamMembers.length}</p>
+              <p className="text-3xl font-bold text-primary-700">{teamMembers.length}</p>
             </div>
             <div className="p-3 bg-green-100 rounded-full">
               <FaUsers className="h-6 w-6 text-green-600" />
@@ -262,7 +262,7 @@ const AdminDashboard = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-gray-600">Products</p>
-              <p className="text-3xl font-bold text-blue-800">{products.length}</p>
+              <p className="text-3xl font-bold text-primary-700">{products.length}</p>
             </div>
             <div className="p-3 bg-purple-100 rounded-full">
               <FaBox className="h-6 w-6 text-purple-600" />
@@ -274,7 +274,7 @@ const AdminDashboard = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-gray-600">New Contacts</p>
-              <p className="text-3xl font-bold text-blue-800">{contacts.filter(c => c.status === 'New').length}</p>
+              <p className="text-3xl font-bold text-primary-700">{contacts.filter(c => c.status === 'New').length}</p>
             </div>
             <div className="p-3 bg-orange-100 rounded-full">
               <FaEnvelope className="h-6 w-6 text-orange-600" />
@@ -285,21 +285,21 @@ const AdminDashboard = () => {
 
       {/* Recent Activity */}
       <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
-        <h3 className="text-lg font-semibold text-blue-800 mb-4">Recent Contacts</h3>
+        <h3 className="text-lg font-semibold text-primary-700 mb-4">Recent Contacts</h3>
         <div className="space-y-3">
           {contacts.slice(0, 5).map(contact => (
             <div key={contact.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
               <div className="flex items-center space-x-3">
-                <div className="p-2 bg-blue-100 rounded-full">
-                  <FaUser className="h-4 w-4 text-blue-600" />
+                <div className="p-2 bg-primary-100 rounded-full">
+                  <FaUser className="h-4 w-4 text-primary-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-blue-800">{contact.name}</p>
+                  <p className="font-medium text-primary-700">{contact.name}</p>
                   <p className="text-sm text-gray-600">{contact.message}</p>
                 </div>
               </div>
               <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                contact.status === 'New' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'
+                contact.status === 'New' ? 'bg-green-100 text-green-800' : 'bg-primary-100 text-primary-700'
               }`}>
                 {contact.status}
               </span>
@@ -313,10 +313,10 @@ const AdminDashboard = () => {
   const renderProjects = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-blue-800">Projects Management</h2>
+        <h2 className="text-2xl font-bold text-primary-700">Projects Management</h2>
         <button 
           onClick={handleAddProject}
-          className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          className="flex items-center space-x-2 bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors"
         >
           <FaPlus className="h-4 w-4" />
           <span>Add Project</span>
@@ -327,7 +327,7 @@ const AdminDashboard = () => {
         {projects.map(project => (
           <div key={project.id} className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
             <div className="flex items-start justify-between mb-4">
-              <h3 className="text-lg font-semibold text-blue-800">{project.title}</h3>
+              <h3 className="text-lg font-semibold text-primary-700">{project.title}</h3>
               <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                 project.status === 'Live' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
               }`}>
@@ -345,7 +345,7 @@ const AdminDashboard = () => {
             <div className="flex items-center space-x-2">
               <button 
                 onClick={() => handleEditProject(project)}
-                className="flex items-center space-x-1 text-blue-600 hover:text-blue-700"
+                className="flex items-center space-x-1 text-primary-600 hover:text-primary-700"
               >
                 <FaEdit className="h-4 w-4" />
                 <span className="text-sm">Edit</span>
@@ -382,10 +382,10 @@ const AdminDashboard = () => {
   const renderTeam = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-blue-800">Team Management</h2>
+        <h2 className="text-2xl font-bold text-primary-700">Team Management</h2>
         <button 
           onClick={handleAddTeamMember}
-          className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          className="flex items-center space-x-2 bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors"
         >
           <FaPlus className="h-4 w-4" />
           <span>Add Member</span>
@@ -402,14 +402,14 @@ const AdminDashboard = () => {
                 className="w-16 h-16 rounded-full object-cover"
               />
               <div>
-                <h3 className="text-lg font-semibold text-blue-800">{member.name}</h3>
+                <h3 className="text-lg font-semibold text-primary-700">{member.name}</h3>
                 <p className="text-gray-600 text-sm">{member.position}</p>
               </div>
             </div>
             <div className="flex items-center space-x-2">
               <button 
                 onClick={() => handleEditTeamMember(member)}
-                className="flex items-center space-x-1 text-blue-600 hover:text-blue-700"
+                className="flex items-center space-x-1 text-primary-600 hover:text-primary-700"
               >
                 <FaEdit className="h-4 w-4" />
                 <span className="text-sm">Edit</span>
@@ -435,10 +435,10 @@ const AdminDashboard = () => {
   const renderProducts = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-blue-800">Products Management</h2>
+        <h2 className="text-2xl font-bold text-primary-700">Products Management</h2>
         <button 
           onClick={handleAddProduct}
-          className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          className="flex items-center space-x-2 bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors"
         >
           <FaPlus className="h-4 w-4" />
           <span>Add Product</span>
@@ -449,7 +449,7 @@ const AdminDashboard = () => {
         {products.map(product => (
           <div key={product.id} className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
             <div className="flex items-start justify-between mb-4">
-              <h3 className="text-lg font-semibold text-blue-800">{product.name}</h3>
+              <h3 className="text-lg font-semibold text-primary-700">{product.name}</h3>
               <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                 product.status === 'Live' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
               }`}>
@@ -461,7 +461,7 @@ const AdminDashboard = () => {
             <div className="flex items-center space-x-2">
               <button 
                 onClick={() => handleEditProduct(product)}
-                className="flex items-center space-x-1 text-blue-600 hover:text-blue-700"
+                className="flex items-center space-x-1 text-primary-600 hover:text-primary-700"
               >
                 <FaEdit className="h-4 w-4" />
                 <span className="text-sm">Edit</span>
@@ -482,7 +482,7 @@ const AdminDashboard = () => {
 
   const renderContacts = () => (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-blue-800">Contact Messages</h2>
+      <h2 className="text-2xl font-bold text-primary-700">Contact Messages</h2>
       
       <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
@@ -501,21 +501,21 @@ const AdminDashboard = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {contacts.map(contact => (
                 <tr key={contact.id}>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-800">{contact.name}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary-700">{contact.name}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{contact.email}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{contact.phone}</td>
                   <td className="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">{contact.message}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{contact.date}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      contact.status === 'New' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'
+                      contact.status === 'New' ? 'bg-green-100 text-green-800' : 'bg-primary-100 text-primary-700'
                     }`}>
                       {contact.status}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                     <div className="flex items-center space-x-2">
-                      <button className="text-blue-600 hover:text-blue-900">Reply</button>
+                      <button className="text-primary-600 hover:text-primary-800">Reply</button>
                       <button className="text-red-600 hover:text-red-900">Delete</button>
                     </div>
                   </td>
@@ -531,10 +531,10 @@ const AdminDashboard = () => {
   const renderServices = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-blue-800">Services Management</h2>
+        <h2 className="text-2xl font-bold text-primary-700">Services Management</h2>
         <button 
           onClick={handleAddService}
-          className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          className="flex items-center space-x-2 bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors"
         >
           <FaPlus className="h-4 w-4" />
           <span>Add Service</span>
@@ -545,13 +545,13 @@ const AdminDashboard = () => {
         {services.map(service => (
           <div key={service.id} className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
             <div className="flex items-start justify-between mb-4">
-              <h3 className="text-lg font-semibold text-blue-800">{service.name}</h3>
+              <h3 className="text-lg font-semibold text-primary-700">{service.name}</h3>
             </div>
             <p className="text-gray-600 text-sm mb-4">{service.description}</p>
             <div className="flex items-center space-x-2">
               <button 
                 onClick={() => handleEditService(service)}
-                className="flex items-center space-x-1 text-blue-600 hover:text-blue-700"
+                className="flex items-center space-x-1 text-primary-600 hover:text-primary-700"
               >
                 <FaEdit className="h-4 w-4" />
                 <span className="text-sm">Edit</span>
@@ -577,10 +577,10 @@ const AdminDashboard = () => {
   const renderBlogs = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-blue-800">Blog Management</h2>
+        <h2 className="text-2xl font-bold text-primary-700">Blog Management</h2>
         <button 
           onClick={handleAddBlog}
-          className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          className="flex items-center space-x-2 bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors"
         >
           <FaPlus className="h-4 w-4" />
           <span>Add Blog Post</span>
@@ -591,7 +591,7 @@ const AdminDashboard = () => {
         {blogs.map(blog => (
           <div key={blog.id} className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
             <div className="flex items-start justify-between mb-4">
-              <h3 className="text-lg font-semibold text-blue-800">{blog.title}</h3>
+              <h3 className="text-lg font-semibold text-primary-700">{blog.title}</h3>
               <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                 blog.published ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
               }`}>
@@ -606,7 +606,7 @@ const AdminDashboard = () => {
             <div className="flex items-center space-x-2">
               <button 
                 onClick={() => handleEditBlog(blog)}
-                className="flex items-center space-x-1 text-blue-600 hover:text-blue-700"
+                className="flex items-center space-x-1 text-primary-600 hover:text-primary-700"
               >
                 <FaEdit className="h-4 w-4" />
                 <span className="text-sm">Edit</span>
@@ -642,22 +642,22 @@ const AdminDashboard = () => {
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-4">
               <div className="flex items-center gap-3">
-                <div className="bg-blue-800 rounded-lg p-2 shadow-sm">
+                <div className="bg-primary-700 rounded-lg p-2 shadow-sm">
                   <img
-                    src="/xtarzlab-logo.png"
+                    src="/logo.png"
                     alt="XtarzLab"
                     className="h-8 w-auto object-contain"
                   />
                 </div>
                 <div>
-                  <span className="text-xl font-bold text-blue-800">XtarzLab</span>
+                  <span className="text-xl font-bold text-primary-700">XtarzLab</span>
                   <span className="text-xs text-gray-600 block">Admin Panel</span>
                 </div>
               </div>
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center space-x-2 text-gray-600 hover:text-blue-800"
+              className="flex items-center space-x-2 text-gray-600 hover:text-primary-700"
             >
               <FaSignOutAlt className="h-4 w-4" />
               <span>Logout</span>
@@ -675,7 +675,7 @@ const AdminDashboard = () => {
                 onClick={() => setActiveTab('overview')}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${
                   activeTab === 'overview' 
-                    ? 'bg-blue-100 text-blue-700' 
+                    ? 'bg-primary-100 text-primary-700' 
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -686,7 +686,7 @@ const AdminDashboard = () => {
                 onClick={() => setActiveTab('projects')}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${
                   activeTab === 'projects' 
-                    ? 'bg-blue-100 text-blue-700' 
+                    ? 'bg-primary-100 text-primary-700' 
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -697,7 +697,7 @@ const AdminDashboard = () => {
                 onClick={() => setActiveTab('team')}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${
                   activeTab === 'team' 
-                    ? 'bg-blue-100 text-blue-700' 
+                    ? 'bg-primary-100 text-primary-700' 
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -708,7 +708,7 @@ const AdminDashboard = () => {
                 onClick={() => setActiveTab('products')}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${
                   activeTab === 'products' 
-                    ? 'bg-blue-100 text-blue-700' 
+                    ? 'bg-primary-100 text-primary-700' 
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -719,7 +719,7 @@ const AdminDashboard = () => {
                 onClick={() => setActiveTab('services')}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${
                   activeTab === 'services' 
-                    ? 'bg-blue-100 text-blue-700' 
+                    ? 'bg-primary-100 text-primary-700' 
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -730,7 +730,7 @@ const AdminDashboard = () => {
                 onClick={() => setActiveTab('blogs')}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${
                   activeTab === 'blogs' 
-                    ? 'bg-blue-100 text-blue-700' 
+                    ? 'bg-primary-100 text-primary-700' 
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -741,7 +741,7 @@ const AdminDashboard = () => {
                 onClick={() => setActiveTab('home')}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${
                   activeTab === 'home' 
-                    ? 'bg-blue-100 text-blue-700' 
+                    ? 'bg-primary-100 text-primary-700' 
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -752,7 +752,7 @@ const AdminDashboard = () => {
                 onClick={() => setActiveTab('contacts')}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${
                   activeTab === 'contacts' 
-                    ? 'bg-blue-100 text-blue-700' 
+                    ? 'bg-primary-100 text-primary-700' 
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -770,7 +770,7 @@ const AdminDashboard = () => {
             {activeTab === 'products' && renderProducts()}
             {activeTab === 'services' && renderServices()}
             {activeTab === 'blogs' && renderBlogs()}
-            {activeTab === 'home' && <div className="text-center py-12"><h2 className="text-2xl font-bold text-blue-800">Home Page Management - Coming Soon</h2></div>}
+            {activeTab === 'home' && <div className="text-center py-12"><h2 className="text-2xl font-bold text-primary-700">Home Page Management - Coming Soon</h2></div>}
             {activeTab === 'contacts' && renderContacts()}
           </div>
         </div>

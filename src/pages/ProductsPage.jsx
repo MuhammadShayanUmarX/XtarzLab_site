@@ -6,23 +6,23 @@ const ProductsPage = () => {
   return (
     <div className="pt-24 min-h-screen bg-white">
       <Helmet>
-        <title>AI Products - XtarzMedia Hub & XtarVA | XtarzLab</title>
-        <meta name="description" content="Discover our revolutionary AI products: XtarzMedia Hub for social media automation and XtarVA for e-commerce virtual assistance. Coming soon in 2026." />
-        <meta name="keywords" content="AI products, XtarzMedia Hub, XtarVA, social media AI, e-commerce AI, virtual assistant, AI automation, coming soon, AI tools" />
-        <meta name="author" content="XtarzLab" />
+        <title>AI Products - XtarzMedia Hub & XtarVA | XtarzLab | Muhammad Shayan Umar</title>
+        <meta name="description" content="Discover our revolutionary AI products by XtarzLab (Muhammad Shayan Umar): XtarzMedia Hub for social media automation and XtarVA for e-commerce virtual assistance. Available worldwide. Coming soon in 2026." />
+        <meta name="keywords" content="Muhammad Shayan Umar, AI products, XtarzMedia Hub, XtarVA, social media AI, e-commerce AI, virtual assistant, AI automation, coming soon, AI tools, worldwide AI products, global AI solutions" />
+        <meta name="author" content="Muhammad Shayan Umar, XtarzLab" />
         <meta property="og:title" content="AI Products - XtarzMedia Hub & XtarVA | XtarzLab" />
         <meta property="og:description" content="Discover our revolutionary AI products: XtarzMedia Hub for social media automation and XtarVA for e-commerce virtual assistance." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://xtarzlab.com/products" />
-        <meta property="og:image" content="https://xtarzlab.com/logo.png" />
+        <meta property="og:url" content="https://xtarzlab.site/products" />
+        <meta property="og:image" content="https://xtarzlab.site/logo.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Products - XtarzMedia Hub & XtarVA | XtarzLab" />
         <meta name="twitter:description" content="Discover our revolutionary AI products: XtarzMedia Hub for social media automation and XtarVA for e-commerce virtual assistance." />
-        <meta name="twitter:image" content="https://xtarzlab.com/logo.png" />
-        <link rel="canonical" href="https://xtarzlab.com/products" />
+        <meta name="twitter:image" content="https://xtarzlab.site/logo.png" />
+        <link rel="canonical" href="https://xtarzlab.site/products" />
       </Helmet>
       {/* Hero Section */}
-      <section className="py-24 bg-blue-900 text-white relative overflow-hidden">
+      <section className="py-24 bg-primary-900 text-white relative overflow-hidden">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{

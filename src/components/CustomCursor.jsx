@@ -69,11 +69,11 @@ const CustomCursor = () => {
       }}
     >
       <div className="relative">
-        <div className={`w-8 h-8 rounded-full bg-white shadow-lg border-2 border-blue-800 flex items-center justify-center transition-all duration-150 ${
+        <div className={`w-8 h-8 rounded-full bg-white shadow-lg border-2 border-primary-600 flex items-center justify-center transition-all duration-150 ${
           isHovering ? 'scale-110 shadow-xl' : 'scale-100'
         }`}>
           <img
-            src="/xtarzlab-logo.png"
+            src="/logo.png"
             alt="XtarzLab Cursor"
             className="w-5 h-5 object-contain"
           />

@@ -51,7 +51,7 @@ const Header = () => {
           <Link to="/" className="cursor-pointer flex items-center gap-3 group">
         <div className="bg-white rounded-lg p-2 shadow-sm">
           <img
-            src="/xtarzlab-logo.png"
+            src="/logo.png"
             alt="XtarzLab"
             className="h-10 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
           />

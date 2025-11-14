@@ -53,7 +53,7 @@ const ServicesCarousel = () => {
       icon: <FaCode className="text-5xl" />,
       title: "Web Development",
       description: "Create responsive, high-performance websites and full-stack solutions that engage your audience and boost conversions.",
-      color: "bg-blue-800"
+      color: "bg-primary-800"
     },
     {
       icon: <FaWordpress className="text-5xl" />,
@@ -77,7 +77,7 @@ const ServicesCarousel = () => {
       icon: <FaChartLine className="text-5xl" />,
       title: "Data Analytics & BI",
       description: "Gain valuable insights and optimize decisions through advanced analytics, data visualization, and real-time dashboards.",
-      color: "bg-blue-800"
+      color: "bg-primary-800"
     },
     {
       icon: <FaCog className="text-5xl" />,
@@ -95,7 +95,7 @@ const ServicesCarousel = () => {
       icon: <FaFlask className="text-5xl" />,
       title: "Research & Development",
       description: "Innovative AI projects and cutting-edge research solutions that push the boundaries of technology.",
-      color: "bg-blue-800"
+      color: "bg-primary-800"
     },
     {
       icon: <FaBullhorn className="text-5xl" />,
@@ -186,7 +186,7 @@ const ServicesCarousel = () => {
 
         {/* CTA Section */}
         <div className="text-center mt-16">
-          <div className="bg-blue-800 rounded-2xl p-12 text-white">
+          <div className="bg-primary-800 rounded-2xl p-12 text-white">
             <h3 className="text-3xl font-bold mb-4">
               Leading AI-Powered Software Development Company
             </h3>

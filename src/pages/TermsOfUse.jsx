@@ -10,7 +10,7 @@ const TermsOfUse = () => {
       <Helmet>
         <title>Terms of Use - XtarzLab</title>
         <meta name="description" content="XtarzLab Terms of Use. Read our terms and conditions for using our website and services." />
-        <link rel="canonical" href="https://xtarzlab.com/terms-of-use" />
+        <link rel="canonical" href="https://xtarzlab.site/terms-of-use" />
       </Helmet>
 
       {/* Hero Section */}

@@ -10,7 +10,7 @@ const PrivacyPolicy = () => {
       <Helmet>
         <title>Privacy Policy - XtarzLab</title>
         <meta name="description" content="XtarzLab Privacy Policy. Learn how we collect, use, and protect your personal information." />
-        <link rel="canonical" href="https://xtarzlab.com/privacy-policy" />
+        <link rel="canonical" href="https://xtarzlab.site/privacy-policy" />
       </Helmet>
 
       {/* Hero Section */}

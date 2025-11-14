@@ -51,7 +51,7 @@ const AdminLogin = () => {
           <div className="inline-flex items-center gap-3 mb-4">
             <div className="bg-white rounded-lg p-2 shadow-sm">
               <img
-                src="/xtarzlab-logo.png"
+                src="/logo.png"
                 alt="XtarzLab"
                 className="h-10 w-auto object-contain"
               />
@@ -138,7 +138,7 @@ const AdminLogin = () => {
               className={`w-full py-3 px-4 rounded-lg font-semibold text-white transition-all duration-300 ${
                 loading
                   ? 'bg-gray-600 cursor-not-allowed'
-                  : 'bg-blue-600 hover:bg-blue-700 hover:shadow-lg hover:scale-105'
+                  : 'bg-primary-600 hover:bg-primary-700 hover:shadow-lg hover:scale-105'
               }`}
             >
               {loading ? 'Signing In...' : 'Sign In'}
@@ -146,10 +146,10 @@ const AdminLogin = () => {
           </form>
 
           {/* Demo Credentials */}
-          <div className="mt-6 p-4 bg-blue-500/20 border border-blue-500/30 rounded-lg">
-            <h4 className="text-sm font-medium text-blue-200 mb-2">Demo Credentials:</h4>
-            <p className="text-xs text-blue-300">Username: admin</p>
-            <p className="text-xs text-blue-300">Password: xtarzlab2024</p>
+          <div className="mt-6 p-4 bg-primary-500/20 border border-primary-500/30 rounded-lg">
+            <h4 className="text-sm font-medium text-primary-200 mb-2">Demo Credentials:</h4>
+            <p className="text-xs text-primary-300">Username: admin</p>
+            <p className="text-xs text-primary-300">Password: xtarzlab2024</p>
           </div>
         </div>
       </div>

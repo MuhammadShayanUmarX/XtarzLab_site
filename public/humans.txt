@@ -1,0 +1,19 @@
+/* TEAM */
+Founder & CEO: Muhammad Shayan Umar
+Email: shayanumarmuhammad@gmail.com
+Location: Rawalpindi, Pakistan
+LinkedIn: https://www.linkedin.com/in/muhammad-shayan-umar/
+Twitter: @muhammad_shayan
+Medium: https://medium.com/@shayanumarmuhammad
+
+/* THANKS */
+XtarzLab Team
+Muhammad Idrees - Senior Full Stack AI Developer
+Misbah - Product Analyst
+
+/* SITE */
+Last update: 2025/01/15
+Standards: HTML5, CSS3, JavaScript (ES6+), React
+Components: React Router, Tailwind CSS, Vite
+Software: Visual Studio Code, Git
+

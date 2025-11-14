@@ -60,7 +60,7 @@ const BlogForm = ({ blog, onSave, onCancel, isEditing = false }) => {
       <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-blue-800">
+            <h2 className="text-2xl font-bold text-primary-700">
               {isEditing ? 'Edit Blog Post' : 'Add New Blog Post'}
             </h2>
             <button
@@ -240,7 +240,7 @@ const BlogForm = ({ blog, onSave, onCancel, isEditing = false }) => {
                 name="published"
                 checked={formData.published}
                 onChange={handleChange}
-                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
               />
               <label className="ml-2 block text-sm text-gray-700">
                 Publish immediately
@@ -252,13 +252,13 @@ const BlogForm = ({ blog, onSave, onCancel, isEditing = false }) => {
               <button
                 type="button"
                 onClick={onCancel}
-                className="px-6 py-3 text-gray-600 hover:text-blue-800 font-medium"
+                className="px-6 py-3 text-gray-600 hover:text-primary-700 font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+                className="flex items-center space-x-2 px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium"
               >
                 <FaSave className="h-4 w-4" />
                 <span>{isEditing ? 'Update Blog Post' : 'Add Blog Post'}</span>

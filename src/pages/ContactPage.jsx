@@ -231,20 +231,54 @@ const ContactPage = () => {
   return (
     <div className="pt-24 min-h-screen bg-white">
       <Helmet>
-        <title>Contact XtarzLab - Get AI Software Development Quote</title>
-        <meta name="description" content="Contact XtarzLab for AI software development services. Get a free quote for web development, mobile apps, machine learning, and data analytics solutions. Call +92 316 6072085." />
-        <meta name="keywords" content="contact XtarzLab, AI software development quote, web development Pakistan, mobile app development, machine learning services, data analytics, business automation, get quote" />
-        <meta name="author" content="XtarzLab" />
-        <meta property="og:title" content="Contact XtarzLab - Get AI Software Development Quote" />
-        <meta property="og:description" content="Contact XtarzLab for AI software development services. Get a free quote for web development, mobile apps, machine learning, and data analytics solutions." />
+        <title>Contact XtarzLab - Get AI Software Development Quote | Rawalpindi, Pakistan</title>
+        <meta name="description" content="Contact XtarzLab (Muhammad Shayan Umar) for AI software development services. Serving clients worldwide. Get a free quote for web development, mobile apps, machine learning, and data analytics solutions. Call +92 316 6072085." />
+        <meta name="keywords" content="Muhammad Shayan Umar, contact XtarzLab, AI software development quote, web development, mobile app development, machine learning services, data analytics, business automation, get quote, worldwide IT company, global software development, international AI services, contact IT company" />
+        <meta name="author" content="Muhammad Shayan Umar, XtarzLab" />
+        <meta name="geo.region" content="PK-PB" />
+        <meta name="geo.placename" content="Rawalpindi, Islamabad, Pakistan" />
+        <meta name="geo.position" content="33.5651;73.0169" />
+        <meta name="ICBM" content="33.5651, 73.0169" />
+        <meta name="distribution" content="global" />
+        <meta name="coverage" content="Worldwide" />
+        <meta property="og:title" content="Contact XtarzLab - Get AI Software Development Quote | Rawalpindi, Pakistan" />
+        <meta property="og:description" content="Contact XtarzLab for AI software development services. Serving clients worldwide. Get a free quote for web development, mobile apps, machine learning, and data analytics solutions." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://xtarzlab.com/contact" />
-        <meta property="og:image" content="https://xtarzlab.com/logo.png" />
+        <meta property="og:url" content="https://xtarzlab.site/contact" />
+        <meta property="og:image" content="https://xtarzlab.site/logo.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact XtarzLab - Get AI Software Development Quote" />
         <meta name="twitter:description" content="Contact XtarzLab for AI software development services. Get a free quote for web development, mobile apps, machine learning, and data analytics solutions." />
-        <meta name="twitter:image" content="https://xtarzlab.com/logo.png" />
-        <link rel="canonical" href="https://xtarzlab.com/contact" />
+        <meta name="twitter:image" content="https://xtarzlab.site/logo.png" />
+        <link rel="canonical" href="https://xtarzlab.site/contact" />
+        <script type="application/ld+json">{`
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "name": "Contact XtarzLab",
+          "description": "Contact XtarzLab for AI software development services",
+          "url": "https://xtarzlab.site/contact",
+          "mainEntity": {
+            "@type": "LocalBusiness",
+            "name": "XtarzLab",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "6th Road",
+              "addressLocality": "Rawalpindi",
+              "addressRegion": "Punjab",
+              "postalCode": "46000",
+              "addressCountry": "PK"
+            },
+            "telephone": "+92-316-6072085",
+            "email": "shayanumarmuhammad@gmail.com",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 33.5651,
+              "longitude": 73.0169
+            }
+          }
+        }
+        `}</script>
       </Helmet>
       {/* Hero Section */}
       <section className="py-24 bg-primary-900 text-white relative overflow-hidden">
@@ -478,7 +512,7 @@ const ContactPage = () => {
                         className={`w-full px-8 py-5 rounded-xl font-bold text-lg transition-all duration-300 flex items-center justify-center space-x-3 min-h-[56px] text-white ${
                           isLoading 
                             ? 'bg-gray-400 cursor-not-allowed' 
-                            : 'bg-blue-800 hover:bg-blue-900 hover:shadow-2xl hover:scale-105'
+                            : 'bg-primary-800 hover:bg-primary-900 hover:shadow-2xl hover:scale-105'
                         }`}
                       >
                         {isLoading ? (
@@ -508,7 +542,7 @@ const ContactPage = () => {
               {/* Sidebar */}
               <div className="space-y-8">
                 {/* Why Choose Us */}
-                <div className="bg-blue-800 rounded-3xl p-8 text-white">
+                <div className="bg-primary-800 rounded-3xl p-8 text-white">
                   <h3 className="text-2xl font-bold mb-6">Why Choose XtarzLab?</h3>
                   <ul className="space-y-4">
                     <li className="flex items-start space-x-3">

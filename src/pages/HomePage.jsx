@@ -9,20 +9,40 @@ const HomePage = () => {
   return (
     <div>
       <Helmet>
-        <title>XtarzLab - Leading AI-Powered Software Development Company</title>
-        <meta name="description" content="XtarzLab specializes in AI software development, creating intelligent, scalable digital solutions. We offer web development, mobile apps, AI & ML, data analytics, and business automation services." />
-        <meta name="keywords" content="AI software development, artificial intelligence, machine learning, web development, mobile app development, data analytics, business automation, Pakistan software company, AI solutions" />
-        <meta name="author" content="XtarzLab" />
-        <meta property="og:title" content="XtarzLab - Leading AI-Powered Software Development Company" />
-        <meta property="og:description" content="Transform your business with cutting-edge AI solutions. Expert software development, machine learning, and data analytics services." />
+        <title>XtarzLab - Leading AI-Powered Software Development Company | Muhammad Shayan Umar</title>
+        <meta name="description" content="XtarzLab, founded by Muhammad Shayan Umar, specializes in AI software development, creating intelligent, scalable digital solutions. Serving clients worldwide. We offer web development, mobile apps, AI & ML, data analytics, and business automation services. Global IT company, worldwide software development." />
+        <meta name="keywords" content="Muhammad Shayan Umar, xtarzlab, AI software development, artificial intelligence, machine learning, web development, mobile app development, data analytics, business automation, worldwide IT company, global software development, international AI solutions, remote software development, offshore development, IT company, software development services" />
+        <meta name="author" content="Muhammad Shayan Umar, XtarzLab" />
+        <meta name="distribution" content="global" />
+        <meta name="coverage" content="Worldwide" />
+        <meta property="og:title" content="XtarzLab - Leading AI-Powered Software Development Company | Muhammad Shayan Umar" />
+        <meta property="og:description" content="Transform your business with cutting-edge AI solutions by Muhammad Shayan Umar. Expert software development, machine learning, and data analytics services. Serving clients worldwide." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://xtarzlab.com" />
-        <meta property="og:image" content="https://xtarzlab.com/logo.png" />
+        <meta property="og:url" content="https://xtarzlab.site" />
+        <meta property="og:image" content="https://xtarzlab.site/logo.png" />
+        <meta property="og:image:alt" content="XtarzLab - AI Software Development Company" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="XtarzLab - Leading AI-Powered Software Development Company" />
-        <meta name="twitter:description" content="Transform your business with cutting-edge AI solutions. Expert software development, machine learning, and data analytics services." />
-        <meta name="twitter:image" content="https://xtarzlab.com/logo.png" />
-        <link rel="canonical" href="https://xtarzlab.com" />
+        <meta name="twitter:title" content="XtarzLab - Leading AI-Powered Software Development Company | Muhammad Shayan Umar" />
+        <meta name="twitter:description" content="Transform your business with cutting-edge AI solutions. Expert software development, machine learning, and data analytics services in Pakistan." />
+        <meta name="twitter:image" content="https://xtarzlab.site/logo.png" />
+        <link rel="canonical" href="https://xtarzlab.site" />
+        <script type="application/ld+json">{`
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "XtarzLab - AI-Powered Software Development Company",
+          "description": "Leading AI-Powered Software Development Company by Muhammad Shayan Umar, based in Rawalpindi, Pakistan",
+          "url": "https://xtarzlab.site",
+          "mainEntity": {
+            "@type": "Organization",
+            "name": "XtarzLab",
+            "founder": {
+              "@type": "Person",
+              "name": "Muhammad Shayan Umar"
+            }
+          }
+        }
+        `}</script>
       </Helmet>
       <Hero />
 
